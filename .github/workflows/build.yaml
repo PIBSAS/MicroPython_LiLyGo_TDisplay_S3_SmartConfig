@@ -39,9 +39,12 @@ jobs:
       run: git clone https://github.com/russhughes/s3lcd.git
 
     - name: Parchear s3lcd.c para ESP-IDF >=v5.4.2
-      run: sed -i 's/self->bus_handle.spi = NULL;/self->bus_handle.spi = 0;/' $GITHUB_WORKSPACE/s3lcd/src/s3lcd.c
+      if: false # Deshabilitado: correcciones incorporadas en s3lcd upstream
+      run: |
+        sed -i 's/self->bus_handle.spi = NULL;/self->bus_handle.spi = 0;/' $GITHUB_WORKSPACE/s3lcd/src/s3lcd.c
 
     - name: Aplicar parche para errores de mp_raise_ValueError
+      if: false # Deshabilitado: correcciones incorporadas en s3lcd upstream
       run: |
         sed -i 's/mp_raise_ValueError(\(.*\));/mp_raise_ValueError(MP_ERROR_TEXT(\1));/' $GITHUB_WORKSPACE/s3lcd/src/s3lcd_i80_bus.c
 
